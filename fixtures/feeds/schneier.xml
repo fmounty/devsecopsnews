@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Sample Essays</title>
+<entry><id>tag:example.com,2026:sch/supply-chain-econ</id><title type="html">[SAMPLE] On the economics of software supply chain security</title><link rel="alternate" type="text/html" href="https://example.com/sch/supply-chain-econ"/><link rel="replies" href="https://example.com/sch/supply-chain-econ#comments"/><published>{{ISO:12}}</published><updated>{{ISO:12}}</updated><content type="html">&lt;div&gt;&lt;p&gt;SBOMs and provenance attestations only help if someone reads them. Thoughts on incentives in open-source dependencies.&lt;/p&gt;&lt;/div&gt;</content></entry>
+</feed>

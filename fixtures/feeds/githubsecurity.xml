@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel><title>Sample GitHub Blog</title><link>https://example.com</link>
+<item><title>[SAMPLE] Hardening GitHub Actions workflows against pwn requests</title><link>https://example.com/gh/actions-hardening?utm_source=rss</link><guid isPermaLink="false">gh/actions-hardening</guid><pubDate>{{RFC:15}}</pubDate><description>&lt;p&gt;Practical guidance on pinning actions to SHAs, limiting GITHUB_TOKEN permissions and avoiding pull_request_target pitfalls in CI/CD.&lt;/p&gt;</description></item>
+<item><title>[SAMPLE] Secret scanning now detects 40 new token types</title><link>https://example.com/gh/secret-scanning?utm_source=rss</link><guid isPermaLink="false">gh/secret-scanning</guid><pubDate>{{RFC:70}}</pubDate><description>&lt;p&gt;Push protection now blocks credentials and API keys for additional cloud providers.&lt;/p&gt;</description></item>
+</channel></rss>

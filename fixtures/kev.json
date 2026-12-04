@@ -1,0 +1,84 @@
+{
+ "title": "SAMPLE KEV",
+ "catalogVersion": "sample",
+ "count": 7,
+ "vulnerabilities": [
+  {
+   "cveID": "CVE-2099-1001",
+   "vendorProject": "ExampleGate",
+   "product": "SSL VPN",
+   "vulnerabilityName": "ExampleGate SSL VPN Authentication Bypass",
+   "dateAdded": "{{DAY:0}}",
+   "shortDescription": "ExampleGate SSL VPN contains an authentication bypass that allows a remote attacker to gain administrative access.",
+   "requiredAction": "Apply mitigations per vendor instructions.",
+   "dueDate": "{{DAY:-21}}",
+   "knownRansomwareCampaignUse": "Known"
+  },
+  {
+   "cveID": "CVE-2099-1004",
+   "vendorProject": "ExampleCMS",
+   "product": "ExampleCMS",
+   "vulnerabilityName": "ExampleCMS Deserialization Vulnerability",
+   "dateAdded": "{{DAY:0}}",
+   "shortDescription": "ExampleCMS contains a deserialization of untrusted data vulnerability that allows remote code execution.",
+   "requiredAction": "Apply mitigations per vendor instructions.",
+   "dueDate": "{{DAY:-21}}",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2099-1005",
+   "vendorProject": "Microsoft",
+   "product": "Windows",
+   "vulnerabilityName": "Microsoft Windows Privilege Escalation",
+   "dateAdded": "{{DAY:3}}",
+   "shortDescription": "Microsoft Windows contains a use-after-free that allows local privilege escalation.",
+   "requiredAction": "Apply mitigations per vendor instructions.",
+   "dueDate": "{{DAY:-18}}",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2099-1006",
+   "vendorProject": "Ivanti",
+   "product": "Connect Secure",
+   "vulnerabilityName": "Ivanti Connect Secure Command Injection",
+   "dateAdded": "{{DAY:5}}",
+   "shortDescription": "Ivanti Connect Secure contains a command injection vulnerability in the web component.",
+   "requiredAction": "Apply mitigations per vendor instructions.",
+   "dueDate": "{{DAY:-16}}",
+   "knownRansomwareCampaignUse": "Known"
+  },
+  {
+   "cveID": "CVE-2099-1007",
+   "vendorProject": "Apache",
+   "product": "Tomcat",
+   "vulnerabilityName": "Apache Tomcat Path Equivalence",
+   "dateAdded": "{{DAY:9}}",
+   "shortDescription": "Apache Tomcat contains a path equivalence vulnerability that may allow remote code execution.",
+   "requiredAction": "Apply mitigations per vendor instructions.",
+   "dueDate": "{{DAY:-12}}",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2099-1008",
+   "vendorProject": "Linux",
+   "product": "Kernel",
+   "vulnerabilityName": "Linux Kernel Use-After-Free",
+   "dateAdded": "{{DAY:12}}",
+   "shortDescription": "Linux kernel contains a use-after-free in the netfilter subsystem allowing privilege escalation.",
+   "requiredAction": "Apply mitigations per vendor instructions.",
+   "dueDate": "{{DAY:-9}}",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2099-1009",
+   "vendorProject": "Cisco",
+   "product": "IOS XE",
+   "vulnerabilityName": "Cisco IOS XE Web UI Privilege Escalation",
+   "dateAdded": "{{DAY:20}}",
+   "shortDescription": "Cisco IOS XE web UI contains a privilege escalation vulnerability.",
+   "requiredAction": "Apply mitigations per vendor instructions.",
+   "dueDate": "{{DAY:-1}}",
+   "knownRansomwareCampaignUse": "Known"
+  }
+ ]
+}

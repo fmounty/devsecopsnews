@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Kubernetes</title>
+<entry><id>tag:example.com,2026:rel/kubernetes/v9.99.0</id><title type="html">v9.99.0</title><link rel="alternate" type="text/html" href="https://example.com/rel/kubernetes/v9.99.0"/><link rel="replies" href="https://example.com/rel/kubernetes/v9.99.0#comments"/><published>{{ISO:20}}</published><updated>{{ISO:20}}</updated><content type="html">&lt;div&gt;&lt;p&gt;Release v9.99.0. Bug fixes and security improvements; see changelog.&lt;/p&gt;&lt;/div&gt;</content></entry>
+<entry><id>tag:example.com,2026:rel/kubernetes/v9.99.0-beta.2</id><title type="html">v9.99.0-beta.2</title><link rel="alternate" type="text/html" href="https://example.com/rel/kubernetes/v9.99.0-beta.2"/><link rel="replies" href="https://example.com/rel/kubernetes/v9.99.0-beta.2#comments"/><published>{{ISO:200}}</published><updated>{{ISO:200}}</updated><content type="html">&lt;div&gt;&lt;p&gt;Release v9.99.0-beta.2. Bug fixes and security improvements; see changelog.&lt;/p&gt;&lt;/div&gt;</content></entry>
+</feed>

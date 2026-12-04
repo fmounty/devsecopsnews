@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>OpenSSL</title>
+<entry><id>tag:example.com,2026:rel/openssl/openssl-9.6.1</id><title type="html">openssl-9.6.1</title><link rel="alternate" type="text/html" href="https://example.com/rel/openssl/openssl-9.6.1"/><link rel="replies" href="https://example.com/rel/openssl/openssl-9.6.1#comments"/><published>{{ISO:60}}</published><updated>{{ISO:60}}</updated><content type="html">&lt;div&gt;&lt;p&gt;Release openssl-9.6.1. Bug fixes and security improvements; see changelog.&lt;/p&gt;&lt;/div&gt;</content></entry>
+</feed>

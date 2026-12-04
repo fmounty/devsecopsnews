@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{SITE_TITLE}} — {{SITE_TAGLINE}}</title>
+  <meta name="description" content="{{SITE_DESCRIPTION}}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta property="og:title" content="{{SITE_TITLE}}">
+  <meta property="og:description" content="{{SITE_DESCRIPTION}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="{{SITE_TITLE}}" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="brand" href="./" aria-label="{{SITE_TITLE}} home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7L16 2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 17h4l2-5 3 9 2-4h3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-text"><strong>{{SITE_TITLE}}</strong><span class="tagline">{{SITE_TAGLINE}}</span></span>
+      </a>
+      <div class="masthead-tools">
+        <label class="search">
+          <span class="visually-hidden">Search stories</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Search headlines, CVEs, vendors…" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <button id="stack-btn" class="btn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>My stack</span><span id="stack-count" class="count" hidden></span>
+        </button>
+        <button id="theme-btn" class="btn icon" type="button" aria-label="Toggle colour theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn icon" href="feed.xml" aria-label="RSS feed" title="RSS feed">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="6" cy="18" r="1.8" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav class="wrap tabs" aria-label="Sections">
+      <a href="#/" data-view="news" class="tab">Latest</a>
+      <a href="#/exploited" data-view="exploited" class="tab">Exploited now <span class="tab-count" id="kev-count"></span></a>
+      <a href="#/advisories" data-view="advisories" class="tab">Advisories</a>
+      <a href="#/releases" data-view="releases" class="tab">Tool releases</a>
+      <a href="#/sources" data-view="sources" class="tab">Sources</a>
+      <span class="updated" id="updated" aria-live="polite"></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap layout">
+    <section class="primary" aria-labelledby="view-title">
+      <div class="view-head">
+        <h1 id="view-title" class="visually-hidden">Latest stories</h1>
+        <div id="chips" class="chips" role="group" aria-label="Filter by topic"></div>
+        <label class="toggle" id="mystack-toggle-wrap" hidden>
+          <input type="checkbox" id="mystack-toggle">
+          <span>Only my stack</span>
+        </label>
+      </div>
+      <div id="view" class="view" aria-live="polite">
+        <p class="loading">Loading the wire…</p>
+      </div>
+      <button id="more" class="btn more" type="button" hidden>Show more</button>
+    </section>
+
+    <aside class="secondary" aria-label="At a glance">
+      <section class="panel panel-kev">
+        <header><h2>Exploited in the wild</h2><a href="#/exploited">All</a></header>
+        <p class="panel-sub">Newest entries in CISA's Known Exploited Vulnerabilities catalog.</p>
+        <ol id="side-kev" class="mini"></ol>
+      </section>
+      <section class="panel">
+        <header><h2>Package advisories</h2><a href="#/advisories">All</a></header>
+        <ol id="side-adv" class="mini"></ol>
+      </section>
+      <section class="panel">
+        <header><h2>Tool releases</h2><a href="#/releases">All</a></header>
+        <ol id="side-rel" class="mini"></ol>
+      </section>
+      <section class="panel panel-about">
+        <h2>About</h2>
+        <p>{{SITE_DESCRIPTION}}</p>
+        <p>Headlines link to the original publishers. No accounts, no cookies, no trackers — your stack choice stays in your browser.</p>
+        <p class="feeds-line">Subscribe: <a href="feed.xml">all stories</a> · <a href="#/sources">topic feeds</a></p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Built hourly by GitHub Actions from public feeds. Vulnerability data from <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA KEV</a> and the <a href="https://github.com/advisories" rel="noopener">GitHub Advisory Database</a>. Summaries are short excerpts; all rights remain with their publishers.</p>
+  </footer>
+
+  <dialog id="stack-dialog" aria-labelledby="stack-title">
+    <form method="dialog" class="dialog-body">
+      <header class="dialog-head">
+        <h2 id="stack-title">What do you run?</h2>
+        <button class="btn icon" value="cancel" aria-label="Close">✕</button>
+      </header>
+      <p class="muted">Pick the tech you care about. We'll highlight matching stories and let you filter to them. Saved only in this browser.</p>
+      <div id="stack-options" class="stack-options"></div>
+      <footer class="dialog-foot">
+        <button type="button" class="btn ghost" id="stack-clear">Clear</button>
+        <button class="btn primary" value="save" id="stack-save">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

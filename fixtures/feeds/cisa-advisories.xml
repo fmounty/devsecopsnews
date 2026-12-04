@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel><title>Sample Advisories</title><link>https://example.com</link>
+<item><title>[SAMPLE] CISA adds two known exploited vulnerabilities to catalog</title><link>https://example.com/cisa/kev-add?utm_source=rss</link><guid isPermaLink="false">cisa/kev-add</guid><pubDate>{{RFC:3}}</pubDate><description>&lt;p&gt;CISA has added CVE-2099-1001 (ExampleGate VPN) and CVE-2099-1004 (ExampleCMS) to its KEV catalog based on evidence of active exploitation.&lt;/p&gt;</description></item>
+<item><title>[SAMPLE] Joint advisory: nation-state actors target water utilities</title><link>https://example.com/cisa/joint-water?utm_source=rss</link><guid isPermaLink="false">cisa/joint-water</guid><pubDate>{{RFC:40}}</pubDate><description>&lt;p&gt;A joint advisory describes an APT campaign against operational technology and industrial control systems.&lt;/p&gt;</description></item>
+</channel></rss>

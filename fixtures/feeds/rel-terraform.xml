@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Terraform</title>
+<entry><id>tag:example.com,2026:rel/terraform/v9.14.1</id><title type="html">v9.14.1</title><link rel="alternate" type="text/html" href="https://example.com/rel/terraform/v9.14.1"/><link rel="replies" href="https://example.com/rel/terraform/v9.14.1#comments"/><published>{{ISO:18}}</published><updated>{{ISO:18}}</updated><content type="html">&lt;div&gt;&lt;p&gt;Release v9.14.1. Bug fixes and security improvements; see changelog.&lt;/p&gt;&lt;/div&gt;</content></entry>
+<entry><id>tag:example.com,2026:rel/terraform/v9.15.0-alpha20261201</id><title type="html">v9.15.0-alpha20261201</title><link rel="alternate" type="text/html" href="https://example.com/rel/terraform/v9.15.0-alpha20261201"/><link rel="replies" href="https://example.com/rel/terraform/v9.15.0-alpha20261201#comments"/><published>{{ISO:22}}</published><updated>{{ISO:22}}</updated><content type="html">&lt;div&gt;&lt;p&gt;Release v9.15.0-alpha20261201. Bug fixes and security improvements; see changelog.&lt;/p&gt;&lt;/div&gt;</content></entry>
+</feed>

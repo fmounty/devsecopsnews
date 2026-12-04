@@ -1,0 +1,10 @@
+{
+  "title": "DevSecOps Wire",
+  "tagline": "Security news for people who ship and run software.",
+  "description": "An hourly, open-source digest of DevSecOps, cloud and AppSec news, actively exploited vulnerabilities, advisories and security tool releases.",
+  "siteUrl": "https://example.github.io/devsecops-wire",
+  "retentionDays": 30,
+  "maxItems": 2000,
+  "summaryLength": 260,
+  "feedItems": 60
+}

@@ -1,0 +1,16 @@
+{
+  "name": "devsecops-wire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hourly, static DevSecOps news site built from public feeds and hosted free on GitHub Pages.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:offline": "node scripts/build.mjs --offline",
+    "dev": "node scripts/build.mjs --offline && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test scripts/test.mjs"
+  },
+  "license": "MIT"
+}

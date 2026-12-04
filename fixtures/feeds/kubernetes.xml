@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel><title>Sample K8s Blog</title><link>https://example.com</link>
+<item><title>[SAMPLE] Kubernetes v9.99: Pod security admission improvements</title><link>https://example.com/k8s/v999-psa?utm_source=rss</link><guid isPermaLink="false">k8s/v999-psa</guid><pubDate>{{RFC:20}}</pubDate><description>&lt;p&gt;This release graduates several pod security features and tightens default container runtime settings.&lt;/p&gt;</description></item>
+</channel></rss>

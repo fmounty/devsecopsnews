@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Sample Research</title>
+<entry><id>tag:example.com,2026:pz/linux-uaf</id><title type="html">[SAMPLE] Exploiting a use-after-free in a Linux kernel network driver</title><link rel="alternate" type="text/html" href="https://example.com/pz/linux-uaf"/><link rel="replies" href="https://example.com/pz/linux-uaf#comments"/><published>{{ISO:50}}</published><updated>{{ISO:50}}</updated><content type="html">&lt;div&gt;&lt;p&gt;A deep dive into turning a kernel use-after-free (CVE-2099-1003) into reliable local privilege escalation on Ubuntu and Debian.&lt;/p&gt;&lt;/div&gt;</content></entry>
+</feed>

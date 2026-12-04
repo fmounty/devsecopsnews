@@ -1,0 +1,82 @@
+[
+ {
+  "ghsa_id": "GHSA-samp-0001-aaaa",
+  "cve_id": "CVE-2099-2001",
+  "summary": "Prototype pollution in example-merge allows property injection",
+  "severity": "critical",
+  "published_at": "{{ISO:2}}",
+  "html_url": "https://github.com/advisories/GHSA-samp-0001-aaaa",
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "example-merge"
+    }
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-samp-0002-bbbb",
+  "cve_id": null,
+  "summary": "Path traversal in example-flask-upload",
+  "severity": "high",
+  "published_at": "{{ISO:5}}",
+  "html_url": "https://github.com/advisories/GHSA-samp-0002-bbbb",
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "pip",
+     "name": "example-flask-upload"
+    }
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-samp-0003-cccc",
+  "cve_id": "CVE-2099-2003",
+  "summary": "Deserialization of untrusted data in example-spring-utils",
+  "severity": "high",
+  "published_at": "{{ISO:9}}",
+  "html_url": "https://github.com/advisories/GHSA-samp-0003-cccc",
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "maven",
+     "name": "com.example:spring-utils"
+    }
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-samp-0004-dddd",
+  "cve_id": null,
+  "summary": "Denial of service via crafted YAML in example-go-yaml",
+  "severity": "medium",
+  "published_at": "{{ISO:14}}",
+  "html_url": "https://github.com/advisories/GHSA-samp-0004-dddd",
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "go",
+     "name": "example.com/go-yaml"
+    }
+   }
+  ]
+ },
+ {
+  "ghsa_id": "GHSA-samp-0005-eeee",
+  "cve_id": "CVE-2099-2005",
+  "summary": "Regular expression DoS in example-sanitize",
+  "severity": "low",
+  "published_at": "{{ISO:30}}",
+  "html_url": "https://github.com/advisories/GHSA-samp-0005-eeee",
+  "vulnerabilities": [
+   {
+    "package": {
+     "ecosystem": "npm",
+     "name": "example-sanitize"
+    }
+   }
+  ]
+ }
+]

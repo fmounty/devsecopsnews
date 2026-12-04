@@ -1,0 +1,41 @@
+{
+  "_comment": "Feeds fetched by scripts/build.mjs. Each source: id, name, url, category (news | research | vendor | cloud | advisories | releases), optional site. Remove or fix any source the build report marks as failing.",
+  "sources": [
+    { "id": "thehackernews", "name": "The Hacker News", "url": "https://feeds.feedburner.com/TheHackersNews", "category": "news", "site": "https://thehackernews.com" },
+    { "id": "bleepingcomputer", "name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/feed/", "category": "news", "site": "https://www.bleepingcomputer.com" },
+    { "id": "krebs", "name": "Krebs on Security", "url": "https://krebsonsecurity.com/feed/", "category": "news", "site": "https://krebsonsecurity.com" },
+    { "id": "securityweek", "name": "SecurityWeek", "url": "https://www.securityweek.com/feed/", "category": "news", "site": "https://www.securityweek.com" },
+    { "id": "darkreading", "name": "Dark Reading", "url": "https://www.darkreading.com/rss.xml", "category": "news", "site": "https://www.darkreading.com" },
+    { "id": "schneier", "name": "Schneier on Security", "url": "https://www.schneier.com/feed/atom/", "category": "news", "site": "https://www.schneier.com" },
+
+    { "id": "projectzero", "name": "Google Project Zero", "url": "https://googleprojectzero.blogspot.com/feeds/posts/default", "category": "research", "site": "https://googleprojectzero.blogspot.com" },
+    { "id": "trailofbits", "name": "Trail of Bits", "url": "https://blog.trailofbits.com/feed/", "category": "research", "site": "https://blog.trailofbits.com" },
+    { "id": "portswigger", "name": "PortSwigger Research", "url": "https://portswigger.net/research/rss", "category": "research", "site": "https://portswigger.net/research" },
+    { "id": "openssf", "name": "OpenSSF", "url": "https://openssf.org/feed/", "category": "research", "site": "https://openssf.org" },
+
+    { "id": "googlesecurity", "name": "Google Security Blog", "url": "https://security.googleblog.com/feeds/posts/default", "category": "vendor", "site": "https://security.googleblog.com" },
+    { "id": "githubsecurity", "name": "GitHub Blog – Security", "url": "https://github.blog/security/feed/", "category": "vendor", "site": "https://github.blog/security/" },
+    { "id": "msrc", "name": "Microsoft Security Response Center", "url": "https://msrc.microsoft.com/blog/feed", "category": "vendor", "site": "https://msrc.microsoft.com/blog" },
+    { "id": "snyk", "name": "Snyk Blog", "url": "https://snyk.io/blog/feed/", "category": "vendor", "site": "https://snyk.io/blog" },
+    { "id": "docker", "name": "Docker Blog", "url": "https://www.docker.com/blog/feed/", "category": "vendor", "site": "https://www.docker.com/blog" },
+    { "id": "cloudflare", "name": "Cloudflare – Security", "url": "https://blog.cloudflare.com/tag/security/rss/", "category": "vendor", "site": "https://blog.cloudflare.com" },
+
+    { "id": "awssecurity", "name": "AWS Security Blog", "url": "https://aws.amazon.com/blogs/security/feed/", "category": "cloud", "site": "https://aws.amazon.com/blogs/security/" },
+    { "id": "kubernetes", "name": "Kubernetes Blog", "url": "https://kubernetes.io/feed.xml", "category": "cloud", "site": "https://kubernetes.io/blog/" },
+
+    { "id": "cisa-advisories", "name": "CISA Advisories", "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "category": "advisories", "site": "https://www.cisa.gov/news-events/cybersecurity-advisories" },
+
+    { "id": "rel-kubernetes", "name": "Kubernetes releases", "url": "https://github.com/kubernetes/kubernetes/releases.atom", "category": "releases", "site": "https://github.com/kubernetes/kubernetes/releases" },
+    { "id": "rel-terraform", "name": "Terraform releases", "url": "https://github.com/hashicorp/terraform/releases.atom", "category": "releases", "site": "https://github.com/hashicorp/terraform/releases" },
+    { "id": "rel-trivy", "name": "Trivy releases", "url": "https://github.com/aquasecurity/trivy/releases.atom", "category": "releases", "site": "https://github.com/aquasecurity/trivy/releases" },
+    { "id": "rel-openssl", "name": "OpenSSL releases", "url": "https://github.com/openssl/openssl/releases.atom", "category": "releases", "site": "https://github.com/openssl/openssl/releases" },
+    { "id": "rel-semgrep", "name": "Semgrep releases", "url": "https://github.com/semgrep/semgrep/releases.atom", "category": "releases", "site": "https://github.com/semgrep/semgrep/releases" },
+    { "id": "rel-falco", "name": "Falco releases", "url": "https://github.com/falcosecurity/falco/releases.atom", "category": "releases", "site": "https://github.com/falcosecurity/falco/releases" },
+    { "id": "rel-gitleaks", "name": "Gitleaks releases", "url": "https://github.com/gitleaks/gitleaks/releases.atom", "category": "releases", "site": "https://github.com/gitleaks/gitleaks/releases" },
+    { "id": "rel-vault", "name": "Vault releases", "url": "https://github.com/hashicorp/vault/releases.atom", "category": "releases", "site": "https://github.com/hashicorp/vault/releases" }
+  ],
+  "apis": {
+    "kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "githubAdvisories": "https://api.github.com/advisories?type=reviewed&per_page=60&sort=published&direction=desc"
+  }
+}

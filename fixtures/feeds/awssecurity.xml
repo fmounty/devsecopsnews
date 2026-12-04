@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel><title>Sample Cloud Blog</title><link>https://example.com</link>
+<item><title>[SAMPLE] How to enforce least-privilege IAM policies for Lambda functions</title><link>https://example.com/aws/iam-lambda?utm_source=rss</link><guid isPermaLink="false">aws/iam-lambda</guid><pubDate>{{RFC:8}}</pubDate><description>&lt;p&gt;A walkthrough of using IAM Access Analyzer to generate least-privilege policies for serverless workloads on AWS.&lt;/p&gt;</description></item>
+<item><title>[SAMPLE] Detecting exposed S3 buckets with CloudTrail and EventBridge</title><link>https://example.com/aws/s3-exposure?utm_source=rss</link><guid isPermaLink="false">aws/s3-exposure</guid><pubDate>{{RFC:55}}</pubDate><description>&lt;p&gt;Build an automated detection pipeline for public S3 bucket policy changes.&lt;/p&gt;</description></item>
+</channel></rss>
