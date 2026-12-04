@@ -82,3 +82,71 @@ test('source config is valid', () => {
     assert.ok(cats.has(s.category), `${s.id} has unknown category ${s.category}`);
   }
 });
+
+// ---------- ranking, clustering, digest ----------
+import { clusterStories, scoreItem, topStories } from './lib/rank.mjs';
+import { isoWeek, buildDigest, renderDigestHtml, renderDigestMarkdown } from './lib/digest.mjs';
+
+const mk = (id, title, hoursAgo, extra = {}) => ({
+  id, title, url: `https://ex.com/${id}`, source: extra.source || id, sourceName: extra.source || id,
+  category: 'news', date: new Date(Date.now() - hoursAgo * 3600000).toISOString(), summary: '', topics: [], stack: [], cves: [], ...extra,
+});
+
+test('clusters the same story from different sources', () => {
+  const items = [
+    mk('a', 'Fortinet warns of FortiWeb authentication bypass exploited in attacks', 1, { source: 's1' }),
+    mk('b', 'FortiWeb authentication bypass actively exploited, Fortinet warns admins', 3, { source: 's2' }),
+    mk('c', 'New Kubernetes release improves pod scheduling performance', 2, { source: 's3' }),
+    mk('d', 'Totally different headline', 4, { source: 's4', cves: ['CVE-2026-1111'] }),
+    mk('e', 'Another unrelated story', 5, { source: 's5', cves: ['CVE-2026-1111'] }),
+  ].sort((x, y) => y.date.localeCompare(x.date));
+  clusterStories(items);
+  const by = Object.fromEntries(items.map((i) => [i.id, i]));
+  assert.equal(by.a.cluster, by.b.cluster);
+  assert.notEqual(by.a.cluster, by.c.cluster);
+  assert.equal(by.d.cluster, by.e.cluster, 'shared CVE clusters');
+  assert.equal(by.a.coverage, 1);
+  assert.equal(by.c.coverage, 0);
+  const lead = by[by.a.cluster];
+  assert.equal(lead.alsoIn.length, 1);
+});
+
+test('scores exploited, widely covered stories above routine ones', () => {
+  const now = Date.now();
+  const hot = mk('h', 'x', 6, { kev: true, coverage: 3, cves: ['CVE-1'] });
+  const routine = mk('r', 'y', 1, { category: 'vendor' });
+  assert.ok(scoreItem(hot, now) > scoreItem(routine, now));
+  const old = mk('o', 'z', 200, { kev: true, coverage: 3 });
+  assert.ok(scoreItem(old, now) < scoreItem(routine, now), 'stale stories decay');
+});
+
+test('topStories returns one entry per cluster', () => {
+  const items = [mk('a', 'Same story about ExampleGate exploitation wave', 1, { source: 's1' }), mk('b', 'Same story about ExampleGate exploitation wave hits', 2, { source: 's2' }), mk('c', 'Other news item here today', 3)];
+  clusterStories(items);
+  for (const it of items) it.score = scoreItem(it);
+  const top = topStories(items);
+  assert.equal(top.length, 2);
+});
+
+test('computes ISO weeks', () => {
+  assert.equal(isoWeek('2026-12-04T23:00:00Z').key, '2026-W49');
+  assert.equal(isoWeek('2021-01-01T12:00:00Z').key, '2020-W53');
+  assert.equal(isoWeek('2026-12-04T23:00:00Z').start.toISOString(), '2026-11-30T00:00:00.000Z');
+});
+
+test('builds and renders a digest safely', () => {
+  const w = isoWeek(Date.now());
+  const items = [mk('a', 'Evil <script>alert(1)</script> headline', 1, { kev: true, coverage: 2 })];
+  clusterStories(items);
+  const d = buildDigest(w, {
+    items, now: Date.now(), taxonomy,
+    kevAll: [{ cve: 'CVE-2099-1', vendor: 'V', product: 'P', name: 'N', dateAdded: new Date().toISOString().slice(0, 10), ransomware: false, url: 'https://ex.com/k' }],
+    advisories: [{ id: 'GHSA-1', severity: 'critical', summary: 'S', url: 'javascript:alert(1)', published: new Date().toISOString(), ecosystems: ['npm'] }],
+  });
+  assert.equal(d.stats.stories, 1);
+  assert.equal(d.stats.exploited, 1);
+  const html = renderDigestHtml(d, { site: { title: 'T', tagline: 't' }, siteUrl: 'https://ex.com' });
+  assert.ok(!html.includes('<script>alert'), 'escapes headlines');
+  assert.ok(!html.includes('href="javascript:'), 'blocks non-http links');
+  assert.match(renderDigestMarkdown(d, { site: { title: 'T' }, siteUrl: 'https://ex.com' }), /\*\*Top stories\*\*/);
+});

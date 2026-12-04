@@ -51,6 +51,7 @@
       <a href="#/exploited" data-view="exploited" class="tab">Exploited now <span class="tab-count" id="kev-count"></span></a>
       <a href="#/advisories" data-view="advisories" class="tab">Advisories</a>
       <a href="#/releases" data-view="releases" class="tab">Tool releases</a>
+      <a href="digest/" class="tab">Weekly</a>
       <a href="#/sources" data-view="sources" class="tab">Sources</a>
       <span class="updated" id="updated" aria-live="polite"></span>
     </nav>
@@ -86,11 +87,16 @@
         <header><h2>Tool releases</h2><a href="#/releases">All</a></header>
         <ol id="side-rel" class="mini"></ol>
       </section>
+      <section class="panel panel-weekly">
+        <header><h2>Weekly digest</h2><a href="digest/">Archive</a></header>
+        <p class="panel-sub">One page per week with the top stories, newly exploited CVEs, critical advisories and releases. Copy it as Markdown for your team chat.</p>
+        <p><a class="btn" href="digest/">Read this week’s digest →</a></p>
+      </section>
       <section class="panel panel-about">
         <h2>About</h2>
         <p>{{SITE_DESCRIPTION}}</p>
         <p>Headlines link to the original publishers. No accounts, no cookies, no trackers — your stack choice stays in your browser.</p>
-        <p class="feeds-line">Subscribe: <a href="feed.xml">all stories</a> · <a href="#/sources">topic feeds</a></p>
+        <p class="feeds-line">Subscribe: <a href="feed.xml">all stories</a> · <a href="feeds/weekly.xml">weekly</a> · <a href="#/sources">topic feeds</a></p>
       </section>
     </aside>
   </main>

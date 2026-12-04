@@ -2,10 +2,12 @@
 
 Security news for people who ship and run software. It's a static site, rebuilt every hour from public feeds and hosted for free on GitHub Pages.
 
-- **Latest**: stories from security news sites, research blogs, vendors and cloud providers, tagged by topic (supply chain, containers, CI/CD, secrets, AppSec, AI security…).
+- **Latest**: stories from 40+ security news sites, research blogs, vendors, cloud providers and the UK NCSC, tagged by topic (supply chain, containers, CI/CD, secrets, AppSec, AI security…).
+- **Top stories and ranking**: coverage of the same story from different outlets is grouped together (by shared CVE or similar headlines). Stories are ranked by whether they involve an actively exploited CVE, how many sources cover them, and how fresh they are. You can switch between *Newest* and *Top ranked*.
+- **Weekly digest** (`/digest/`): one static page per ISO week with top stories, newly exploited CVEs, critical and high package advisories and tool releases. Each week also has a Markdown version for pasting into Slack or Teams, and there's a weekly RSS feed. Past weeks are archived in `data/digests.json` and carried forward on every build.
 - **Exploited now**: the newest entries in CISA's Known Exploited Vulnerabilities (KEV) catalog. Stories that mention a KEV CVE get an `EXPLOITED` badge.
 - **Advisories**: reviewed open-source package advisories from the GitHub Advisory Database.
-- **Tool releases**: stable releases of Kubernetes, Terraform, Trivy, OpenSSL, Semgrep, Falco, Gitleaks and Vault.
+- **Tool releases**: stable releases of Kubernetes, Terraform, Trivy, OpenSSL, Semgrep, Falco, Gitleaks, Vault, Cosign, Grype, OPA, Kyverno, Argo CD and Istio.
 - **My stack**: readers pick the tech they run, and matching stories are highlighted and can be filtered. The choice is saved only in their browser.
 - **RSS out**: one feed for everything, plus one per topic.
 
@@ -20,7 +22,9 @@ GitHub Actions (hourly cron)
        ├─ fetch CISA KEV JSON + GitHub Advisory API
        ├─ parse, tag (config/taxonomy.json), de-duplicate
        ├─ merge with the previously published data/news.json (30-day history)
-       └─ write dist/  (site + data/*.json + RSS feeds)
+       ├─ cluster same-story coverage, score and pick top stories (scripts/lib/rank.mjs)
+       ├─ update weekly digests, carrying forward data/digests.json (scripts/lib/digest.mjs)
+       └─ write dist/  (site + data/*.json + digest pages + RSS feeds)
   └─ deploy dist/ to GitHub Pages
 ```
 

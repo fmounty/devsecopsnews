@@ -18,6 +18,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFeed, truncate, normaliseUrl, normaliseTitle, toPlainText } from './lib/feed.mjs';
 import { createTagger, extractCves } from './lib/tagger.mjs';
+import { clusterStories, scoreItem, topStories } from './lib/rank.mjs';
+import { updateArchive, renderDigestHtml, renderDigestIndex, renderDigestMarkdown, digestTitle } from './lib/digest.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -134,6 +136,11 @@ async function loadKev() {
       catalogVersion: data.catalogVersion,
       total: vulns.length,
       allCves: new Set(vulns.map((v) => v.cveID)),
+      all: vulns.map((v) => ({
+        cve: v.cveID, vendor: v.vendorProject, product: v.product, name: v.vulnerabilityName,
+        dateAdded: v.dateAdded, ransomware: (v.knownRansomwareCampaignUse || '').toLowerCase() === 'known',
+        url: `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(v.cveID)}`,
+      })),
       recent: vulns.slice(0, 80).map((v) => ({
         cve: v.cveID,
         vendor: v.vendorProject,
@@ -148,7 +155,7 @@ async function loadKev() {
       })),
     };
   } catch (err) {
-    return { ok: false, error: err.message, total: 0, allCves: new Set(), recent: [] };
+    return { ok: false, error: err.message, total: 0, allCves: new Set(), all: [], recent: [] };
   }
 }
 
@@ -198,6 +205,16 @@ async function loadHistory() {
   }
 }
 
+async function loadDigestArchive() {
+  if (OFFLINE || process.env.NO_HISTORY) return { weeks: {} };
+  try {
+    return JSON.parse(await fetchText(`${SITE_URL}/data/digests.json`, { timeout: 15000 }));
+  } catch (err) {
+    console.log(`  digest archive: none merged (${err.message})`);
+    return { weeks: {} };
+  }
+}
+
 // ---------- merge / dedupe ----------
 
 function mergeItems(fresh, previous, kevCves) {
@@ -219,15 +236,17 @@ function mergeItems(fresh, previous, kevCves) {
 
   const items = [...byUrl.values()];
 
-  // Signal: how many other recent stories mention the same CVE; KEV flag.
-  const cveCount = new Map();
-  for (const it of items) for (const c of it.cves || []) cveCount.set(c, (cveCount.get(c) || 0) + 1);
+  // Re-tag everything (so taxonomy edits apply to history too) and flag exploited CVEs.
   for (const it of items) {
+    const t = tag(`${it.title} ${it.summary} ${it.category === 'releases' ? it.sourceName : ''}`);
+    it.topics = t.topics;
+    it.stack = t.stack;
     it.kev = (it.cves || []).some((c) => kevCves.has(c));
-    it.coverage = Math.max(0, ...(it.cves || []).map((c) => cveCount.get(c) - 1));
   }
 
   items.sort((a, b) => b.date.localeCompare(a.date));
+  clusterStories(items);
+  for (const it of items) it.score = scoreItem(it, NOW.getTime());
   return items.slice(0, site.maxItems);
 }
 
@@ -277,11 +296,12 @@ console.log(`Building ${site.title}${OFFLINE ? ' (offline fixtures)' : ''}…`);
 // Offline previews only use sources that have a fixture file.
 const activeSources = OFFLINE ? sources.filter((s) => existsSync(join(ROOT, 'fixtures', 'feeds', `${s.id}.xml`))) : sources;
 
-const [results, kev, advisories, history] = await Promise.all([
+const [results, kev, advisories, history, digestArchive] = await Promise.all([
   mapLimit(activeSources, 6, loadSource),
   loadKev(),
   loadAdvisories(),
   loadHistory(),
+  loadDigestArchive(),
 ]);
 
 for (const r of results) {
@@ -306,7 +326,7 @@ const generatedAt = NOW.toISOString();
 const newsItems = items.filter((i) => i.category !== 'releases');
 const releaseItems = items.filter((i) => i.category === 'releases');
 
-await writeJson('data/news.json', { generatedAt, items });
+await writeJson('data/news.json', { generatedAt, top: topStories(items, NOW.getTime()), items });
 await writeJson('data/kev.json', { generatedAt, ok: kev.ok, total: kev.total, catalogVersion: kev.catalogVersion, items: kev.recent });
 await writeJson('data/advisories.json', { generatedAt, ok: advisories.ok, items: advisories.items });
 await writeJson('data/taxonomy.json', {
@@ -340,6 +360,30 @@ await writeFile(join(DIST, 'feeds', 'releases.xml'), rss({
   items: releaseItems.slice(0, site.feedItems),
 }));
 
+// Weekly digests: archive JSON + one HTML and Markdown page per week + weekly RSS.
+const archive = updateArchive(digestArchive, {
+  items, kevAll: kev.all, advisories: advisories.items, taxonomy, now: NOW.getTime(), retentionDays: site.retentionDays,
+});
+await writeJson('data/digests.json', archive);
+await mkdir(join(DIST, 'digest'), { recursive: true });
+const weekKeys = Object.keys(archive.weeks); // newest first
+for (const [i, key] of weekKeys.entries()) {
+  const d = archive.weeks[key];
+  const ctx = { site, siteUrl: SITE_URL, prevKey: weekKeys[i + 1], nextKey: weekKeys[i - 1] };
+  await writeFile(join(DIST, 'digest', `${key}.html`), renderDigestHtml(d, ctx));
+  await writeFile(join(DIST, 'digest', `${key}.md`), renderDigestMarkdown(d, ctx));
+}
+await writeFile(join(DIST, 'digest', 'index.html'), renderDigestIndex(archive, { site, siteUrl: SITE_URL }));
+const completeWeeks = weekKeys.map((k) => archive.weeks[k]).filter((d) => d.complete);
+await writeFile(join(DIST, 'feeds', 'weekly.xml'), rss({
+  title: `${site.title} – Weekly digest`, description: 'One summary per week: top stories, newly exploited vulnerabilities, advisories and releases.',
+  path: '/feeds/weekly.xml',
+  items: completeWeeks.slice(0, 20).map((d) => ({
+    id: d.key, title: digestTitle(d, site), url: `${SITE_URL}/digest/${d.key}.html`, date: d.end,
+    sourceName: site.title, summary: `${d.stats.stories} stories, ${d.stats.exploited} newly exploited vulnerabilities, ${d.stats.criticalAdvisories} critical advisories.`, topics: [],
+  })),
+}));
+
 // Fill site title/description placeholders in HTML.
 for (const f of (await readdir(DIST)).filter((f) => f.endsWith('.html'))) {
   const p = join(DIST, f);
@@ -352,5 +396,6 @@ for (const f of (await readdir(DIST)).filter((f) => f.endsWith('.html'))) {
 }
 await writeFile(join(DIST, '.nojekyll'), '');
 
+console.log(`Digests: ${weekKeys.join(', ') || 'none'}`);
 console.log(`Done: ${newsItems.length} stories, ${releaseItems.length} releases, ${kev.recent.length} KEV, ${advisories.items.length} advisories → dist/`);
 console.log(`Sources OK: ${okCount}/${results.length}`);

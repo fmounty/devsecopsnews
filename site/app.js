@@ -8,7 +8,8 @@ const STORE_KEY = 'dsw-stack';
 const state = {
   news: [], kev: [], kevTotal: 0, advisories: [], taxonomy: { topics: {}, stack: {} }, status: null,
   generatedAt: null,
-  view: 'news', topic: null, q: '', onlyMine: false, limit: PAGE,
+  view: 'news', topic: null, q: '', onlyMine: false, limit: PAGE, top: [],
+  sort: loadPref('dsw-sort', 'newest'),
   stack: new Set(loadStack()),
 };
 
@@ -33,7 +34,7 @@ function h(tag, props = {}, ...children) {
 
 function safeUrl(u) {
   if (typeof u !== 'string') return '#';
-  if (u.startsWith('#') || u.startsWith('./') || /^[a-z0-9-]+\.(xml|json|html)$/i.test(u) || u.startsWith('feeds/')) return u;
+  if (u.startsWith('#') || u.startsWith('./') || /^[a-z0-9-]+\.(xml|json|html)$/i.test(u) || u.startsWith('feeds/') || u.startsWith('digest/')) return u;
   try {
     const url = new URL(u);
     return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '#';
@@ -41,6 +42,13 @@ function safeUrl(u) {
 }
 
 const ext = (href, props = {}, ...kids) => h('a', { href, target: '_blank', rel: 'noopener noreferrer', ...props }, ...kids);
+
+function loadPref(key, fallback) {
+  try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+}
+function savePref(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* storage unavailable */ }
+}
 
 function loadStack() {
   try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch { return []; }
@@ -111,6 +119,7 @@ async function load() {
   ]);
   state.news = news.items || [];
   state.generatedAt = news.generatedAt;
+  state.top = news.top || [];
   state.kev = kev.items || [];
   state.kevTotal = kev.total || 0;
   state.advisories = adv.items || [];
@@ -148,38 +157,105 @@ function newsItems() {
     && matchesQuery([it.title, it.summary, it.sourceName, ...(it.cves || [])]));
 }
 
-function storyMeta(it) {
+function storyMeta(it, coverage = it.coverage) {
   const bits = [h('span', { class: 'src', text: it.sourceName })];
   if (it.kev) bits.push(h('span', { class: 'badge kev', title: 'Mentions a CVE in CISA’s Known Exploited Vulnerabilities catalog', text: 'EXPLOITED' }));
   for (const c of (it.cves || []).slice(0, 3)) bits.push(ext(nvd(c), { class: 'badge cve', text: c }));
-  if (it.coverage >= 2) bits.push(h('span', { class: 'badge hot', title: 'Other stories cover the same CVE', text: `+${it.coverage} stories` }));
+  if (coverage >= 1) bits.push(h('span', { class: 'badge hot', title: 'Number of other sources covering this story', text: `+${coverage} source${coverage === 1 ? '' : 's'}` }));
   for (const t of (it.topics || []).slice(0, 2)) bits.push(h('span', { class: 'badge topic', text: state.taxonomy.topics[t] || t }));
   return h('div', { class: 'meta' }, bits);
 }
 
+function alsoInLine(list) {
+  if (!list?.length) return null;
+  return h('div', { class: 'also' }, 'Also: ',
+    list.flatMap((o, i) => [i ? ', ' : null, ext(o.url, { text: o.sourceName })]));
+}
+
+/** Group filtered stories by cluster: one entry per story, shown as its lead report. */
+function storyClusters(items) {
+  const map = new Map();
+  for (const it of items) {
+    const key = it.cluster || it.id;
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push(it);
+  }
+  return [...map.values()].map((members) => {
+    const lead = members.find((m) => m.id === m.cluster) || members[members.length - 1];
+    const latest = members.reduce((a, b) => (a.date > b.date ? a : b)).date;
+    const score = Math.max(...members.map((m) => m.score || 0));
+    return { lead, members, latest, score };
+  });
+}
+
+function storyRow(c, showDay = false) {
+  const it = c.lead;
+  const d = new Date(c.latest);
+  return h('li', { class: `story${c.members.some((m) => isMine(m.stack)) ? ' mine' : ''}` },
+    h('time', { datetime: c.latest, title: d.toString(), text: showDay ? ago(c.latest) : timeFmt.format(d) }),
+    h('div', {},
+      h('h3', {}, ext(it.url, { text: it.title })),
+      it.summary ? h('p', { text: it.summary }) : null,
+      storyMeta(it, it.coverage),
+      alsoInLine(it.alsoIn)));
+}
+
+function renderTopStrip(root) {
+  const byId = new Map(state.news.map((i) => [i.id, i]));
+  const top = state.top.map((id) => byId.get(id)).filter(Boolean);
+  if (!top.length) return;
+  root.append(h('section', { class: 'top-strip', 'aria-labelledby': 'top-title' },
+    h('h2', { id: 'top-title', class: 'day', text: 'Top stories · last 48h' }),
+    h('ol', { class: 'top-grid' }, top.map((it, i) =>
+      h('li', { class: `top-card${i === 0 ? ' lead' : ''}${isMine(it.stack) ? ' mine' : ''}` },
+        h('div', { class: 'top-flags' },
+          it.kev ? h('span', { class: 'badge kev', text: 'EXPLOITED' }) : null,
+          it.coverage ? h('span', { class: 'badge hot', text: `+${it.coverage} source${it.coverage === 1 ? '' : 's'}` }) : null),
+        h('h3', {}, ext(it.url, { text: it.title })),
+        i === 0 && it.summary ? h('p', { text: it.summary }) : null,
+        h('div', { class: 'meta' }, h('span', { class: 'src', text: it.sourceName }), h('span', { class: 'sep', text: '·' }), h('span', { text: ago(it.date) })),
+        alsoInLine(it.alsoIn))))));
+}
+
+function renderSortControl(root) {
+  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Sort stories' },
+    ['newest', 'top'].map((mode) => h('button', {
+      type: 'button', 'aria-pressed': String(state.sort === mode),
+      onclick: () => { state.sort = mode; savePref('dsw-sort', mode); state.limit = PAGE; render(); },
+      text: mode === 'newest' ? 'Newest' : 'Top ranked',
+    })));
+  root.append(h('div', { class: 'list-head' }, h('span', { class: 'list-label', text: state.sort === 'top' ? 'Ranked by exploitation, coverage and freshness' : 'All stories, newest first' }), seg));
+}
+
 function renderNews(root) {
-  const items = newsItems();
-  if (!items.length) return root.append(emptyState());
-  const shown = items.slice(0, state.limit);
+  const filtered = !state.q && !state.topic && !state.onlyMine;
+  if (filtered) renderTopStrip(root);
+  renderSortControl(root);
+  const clusters = storyClusters(newsItems());
+  if (!clusters.length) return root.append(emptyState());
+
+  if (state.sort === 'top') {
+    clusters.sort((a, b) => b.score - a.score);
+    const shown = clusters.slice(0, state.limit);
+    root.append(h('ol', { class: 'stories' }, shown.map((c) => storyRow(c, true))));
+    return showMore(clusters.length > shown.length);
+  }
+
+  clusters.sort((a, b) => b.latest.localeCompare(a.latest));
+  const shown = clusters.slice(0, state.limit);
   let currentDay = null;
   let list = null;
-  for (const it of shown) {
-    const d = new Date(it.date);
-    const label = dayLabel(d);
+  for (const c of shown) {
+    const label = dayLabel(new Date(c.latest));
     if (label !== currentDay) {
       currentDay = label;
       root.append(h('h2', { class: 'day', text: label }));
       list = h('ol', { class: 'stories' });
       root.append(list);
     }
-    list.append(h('li', { class: `story${isMine(it.stack) ? ' mine' : ''}` },
-      h('time', { datetime: it.date, text: timeFmt.format(d) }),
-      h('div', {},
-        h('h3', {}, ext(it.url, { text: it.title })),
-        it.summary ? h('p', { text: it.summary }) : null,
-        storyMeta(it))));
+    list.append(storyRow(c));
   }
-  showMore(items.length > shown.length);
+  showMore(clusters.length > shown.length);
 }
 
 function renderExploited(root) {
@@ -252,7 +328,8 @@ function renderSources(root) {
   root.append(h('ul', { class: 'feed-links' },
     h('li', {}, h('a', { href: 'feed.xml', text: 'All stories' })),
     Object.entries(state.taxonomy.topics).map(([id, label]) => h('li', {}, h('a', { href: `feeds/${id}.xml`, text: label }))),
-    h('li', {}, h('a', { href: 'feeds/releases.xml', text: 'Tool releases' }))));
+    h('li', {}, h('a', { href: 'feeds/releases.xml', text: 'Tool releases' })),
+    h('li', {}, h('a', { href: 'feeds/weekly.xml', text: 'Weekly digest' }))));
 }
 
 function emptyState() {

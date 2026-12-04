@@ -1,37 +1,379 @@
 {
   "_comment": "Keyword rules for tagging. Matching is case-insensitive on whole words against title + summary. 'topics' drive the topic filter; 'stack' drives the 'My stack' filter.",
   "topics": {
-    "supply-chain": { "label": "Supply chain", "keywords": ["supply chain", "supply-chain", "sbom", "dependency", "dependencies", "typosquat", "typosquatted", "typosquatting", "malicious package", "npm package", "pypi package", "slsa", "sigstore", "provenance", "backdoor", "compromised package"] },
-    "cloud": { "label": "Cloud", "keywords": ["aws", "azure", "gcp", "google cloud", "cloud", "s3 bucket", "iam", "entra", "serverless", "lambda"] },
-    "containers": { "label": "Containers & K8s", "keywords": ["kubernetes", "k8s", "container", "containers", "docker", "helm", "pod", "kubelet", "containerd", "runc", "eks", "aks", "gke", "openshift"] },
-    "cicd": { "label": "CI/CD", "keywords": ["ci/cd", "pipeline", "github actions", "gitlab ci", "jenkins", "circleci", "build system", "workflow", "runner"] },
-    "secrets": { "label": "Secrets & identity", "keywords": ["secret", "secrets", "credential", "credentials", "api key", "token", "tokens", "oauth", "sso", "mfa", "password", "passwords", "identity"] },
-    "appsec": { "label": "AppSec", "keywords": ["xss", "sql injection", "sqli", "ssrf", "rce", "remote code execution", "deserialization", "csrf", "path traversal", "web application", "owasp", "authentication bypass"] },
-    "ransomware": { "label": "Ransomware", "keywords": ["ransomware", "extortion", "lockbit", "akira", "black basta"] },
-    "ai-security": { "label": "AI security", "keywords": ["llm", "ai", "prompt injection", "genai", "machine learning", "agentic", "chatgpt", "copilot", "mcp"] },
-    "vulnerability": { "label": "Vulnerabilities", "keywords": ["cve", "vulnerability", "vulnerabilities", "zero-day", "0-day", "zero day", "patch", "patches", "exploit", "exploited", "flaw", "flaws", "security update"] },
-    "threat-intel": { "label": "Threat intel", "keywords": ["apt", "threat actor", "campaign", "malware", "botnet", "phishing", "espionage", "nation-state", "trojan", "infostealer", "stealer"] }
+    "supply-chain": {
+      "label": "Supply chain",
+      "keywords": [
+        "supply chain",
+        "supply-chain",
+        "sbom",
+        "dependency",
+        "dependencies",
+        "typosquat",
+        "typosquatted",
+        "typosquatting",
+        "malicious package",
+        "npm package",
+        "pypi package",
+        "slsa",
+        "sigstore",
+        "provenance",
+        "backdoor",
+        "compromised package",
+        "cosign",
+        "sigstore signing",
+        "grype",
+        "syft"
+      ]
+    },
+    "cloud": {
+      "label": "Cloud",
+      "keywords": [
+        "aws",
+        "azure",
+        "gcp",
+        "google cloud",
+        "cloud",
+        "s3 bucket",
+        "iam",
+        "entra",
+        "serverless",
+        "lambda"
+      ]
+    },
+    "containers": {
+      "label": "Containers & K8s",
+      "keywords": [
+        "kubernetes",
+        "k8s",
+        "container",
+        "containers",
+        "docker",
+        "helm",
+        "pod",
+        "kubelet",
+        "containerd",
+        "runc",
+        "eks",
+        "aks",
+        "gke",
+        "openshift"
+      ]
+    },
+    "cicd": {
+      "label": "CI/CD",
+      "keywords": [
+        "ci/cd",
+        "pipeline",
+        "github actions",
+        "gitlab ci",
+        "jenkins",
+        "circleci",
+        "build system",
+        "workflow",
+        "runner"
+      ]
+    },
+    "secrets": {
+      "label": "Secrets & identity",
+      "keywords": [
+        "secret",
+        "secrets",
+        "credential",
+        "credentials",
+        "api key",
+        "token",
+        "tokens",
+        "oauth",
+        "sso",
+        "mfa",
+        "password",
+        "passwords",
+        "identity"
+      ]
+    },
+    "appsec": {
+      "label": "AppSec",
+      "keywords": [
+        "xss",
+        "sql injection",
+        "sqli",
+        "ssrf",
+        "rce",
+        "remote code execution",
+        "deserialization",
+        "csrf",
+        "path traversal",
+        "web application",
+        "owasp",
+        "authentication bypass"
+      ]
+    },
+    "ransomware": {
+      "label": "Ransomware",
+      "keywords": [
+        "ransomware",
+        "extortion",
+        "lockbit",
+        "akira",
+        "black basta"
+      ]
+    },
+    "ai-security": {
+      "label": "AI security",
+      "keywords": [
+        "llm",
+        "ai",
+        "prompt injection",
+        "genai",
+        "machine learning",
+        "agentic",
+        "chatgpt",
+        "copilot",
+        "mcp"
+      ]
+    },
+    "vulnerability": {
+      "label": "Vulnerabilities",
+      "keywords": [
+        "cve",
+        "vulnerability",
+        "vulnerabilities",
+        "zero-day",
+        "0-day",
+        "zero day",
+        "patch",
+        "patches",
+        "exploit",
+        "exploited",
+        "flaw",
+        "flaws",
+        "security update"
+      ]
+    },
+    "threat-intel": {
+      "label": "Threat intel",
+      "keywords": [
+        "apt",
+        "threat actor",
+        "campaign",
+        "malware",
+        "botnet",
+        "phishing",
+        "espionage",
+        "nation-state",
+        "trojan",
+        "infostealer",
+        "stealer"
+      ]
+    }
   },
   "stack": {
-    "aws": { "label": "AWS", "keywords": ["aws", "amazon web services", "s3", "ec2", "lambda", "eks", "cloudtrail"] },
-    "azure": { "label": "Azure / Microsoft", "keywords": ["azure", "microsoft", "entra", "windows", "exchange", "sharepoint", "office 365", "microsoft 365", "aks"] },
-    "gcp": { "label": "Google Cloud", "keywords": ["gcp", "google cloud", "gke", "bigquery"] },
-    "kubernetes": { "label": "Kubernetes", "keywords": ["kubernetes", "k8s", "kubelet", "helm", "eks", "aks", "gke", "openshift"] },
-    "docker": { "label": "Docker / containers", "keywords": ["docker", "container", "containerd", "runc", "podman"] },
-    "terraform": { "label": "Terraform / IaC", "keywords": ["terraform", "opentofu", "pulumi", "cloudformation", "infrastructure as code", "iac", "ansible"] },
-    "github": { "label": "GitHub", "keywords": ["github", "github actions", "copilot"] },
-    "gitlab": { "label": "GitLab", "keywords": ["gitlab"] },
-    "jenkins": { "label": "Jenkins", "keywords": ["jenkins"] },
-    "node": { "label": "Node.js / npm", "keywords": ["node.js", "nodejs", "npm", "javascript", "typescript", "next.js", "express"] },
-    "python": { "label": "Python / PyPI", "keywords": ["python", "pypi", "pip", "django", "flask"] },
-    "java": { "label": "Java", "keywords": ["java", "maven", "spring", "log4j", "tomcat"] },
-    "go": { "label": "Go", "keywords": ["golang", "go module", "go modules"] },
-    "linux": { "label": "Linux", "keywords": ["linux", "kernel", "ubuntu", "debian", "red hat", "rhel", "openssh", "glibc", "sudo"] },
-    "openssl": { "label": "OpenSSL / TLS", "keywords": ["openssl", "tls", "ssl", "certificate"] },
-    "vault": { "label": "HashiCorp Vault", "keywords": ["vault", "hashicorp"] },
-    "cisco": { "label": "Cisco", "keywords": ["cisco"] },
-    "fortinet": { "label": "Fortinet", "keywords": ["fortinet", "fortigate", "fortios"] },
-    "paloalto": { "label": "Palo Alto", "keywords": ["palo alto", "pan-os", "globalprotect"] },
-    "ivanti": { "label": "Ivanti", "keywords": ["ivanti"] }
+    "aws": {
+      "label": "AWS",
+      "keywords": [
+        "aws",
+        "amazon web services",
+        "s3",
+        "ec2",
+        "lambda",
+        "eks",
+        "cloudtrail"
+      ]
+    },
+    "azure": {
+      "label": "Azure / Microsoft",
+      "keywords": [
+        "azure",
+        "microsoft",
+        "entra",
+        "windows",
+        "exchange",
+        "sharepoint",
+        "office 365",
+        "microsoft 365",
+        "aks"
+      ]
+    },
+    "gcp": {
+      "label": "Google Cloud",
+      "keywords": [
+        "gcp",
+        "google cloud",
+        "gke",
+        "bigquery"
+      ]
+    },
+    "kubernetes": {
+      "label": "Kubernetes",
+      "keywords": [
+        "kubernetes",
+        "k8s",
+        "kubelet",
+        "helm",
+        "eks",
+        "aks",
+        "gke",
+        "openshift"
+      ]
+    },
+    "docker": {
+      "label": "Docker / containers",
+      "keywords": [
+        "docker",
+        "container",
+        "containerd",
+        "runc",
+        "podman"
+      ]
+    },
+    "terraform": {
+      "label": "Terraform / IaC",
+      "keywords": [
+        "terraform",
+        "opentofu",
+        "pulumi",
+        "cloudformation",
+        "infrastructure as code",
+        "iac",
+        "ansible"
+      ]
+    },
+    "github": {
+      "label": "GitHub",
+      "keywords": [
+        "github",
+        "github actions",
+        "copilot"
+      ]
+    },
+    "gitlab": {
+      "label": "GitLab",
+      "keywords": [
+        "gitlab"
+      ]
+    },
+    "jenkins": {
+      "label": "Jenkins",
+      "keywords": [
+        "jenkins"
+      ]
+    },
+    "node": {
+      "label": "Node.js / npm",
+      "keywords": [
+        "node.js",
+        "nodejs",
+        "npm",
+        "javascript",
+        "typescript",
+        "next.js",
+        "express"
+      ]
+    },
+    "python": {
+      "label": "Python / PyPI",
+      "keywords": [
+        "python",
+        "pypi",
+        "pip",
+        "django",
+        "flask"
+      ]
+    },
+    "java": {
+      "label": "Java",
+      "keywords": [
+        "java",
+        "maven",
+        "spring",
+        "log4j",
+        "tomcat"
+      ]
+    },
+    "go": {
+      "label": "Go",
+      "keywords": [
+        "golang",
+        "go module",
+        "go modules"
+      ]
+    },
+    "linux": {
+      "label": "Linux",
+      "keywords": [
+        "linux",
+        "kernel",
+        "ubuntu",
+        "debian",
+        "red hat",
+        "rhel",
+        "openssh",
+        "glibc",
+        "sudo"
+      ]
+    },
+    "openssl": {
+      "label": "OpenSSL / TLS",
+      "keywords": [
+        "openssl",
+        "tls",
+        "ssl",
+        "certificate"
+      ]
+    },
+    "vault": {
+      "label": "HashiCorp Vault",
+      "keywords": [
+        "vault",
+        "hashicorp"
+      ]
+    },
+    "cisco": {
+      "label": "Cisco",
+      "keywords": [
+        "cisco"
+      ]
+    },
+    "fortinet": {
+      "label": "Fortinet",
+      "keywords": [
+        "fortinet",
+        "fortigate",
+        "fortios"
+      ]
+    },
+    "paloalto": {
+      "label": "Palo Alto",
+      "keywords": [
+        "palo alto",
+        "pan-os",
+        "globalprotect"
+      ]
+    },
+    "ivanti": {
+      "label": "Ivanti",
+      "keywords": [
+        "ivanti"
+      ]
+    },
+    "istio": {
+      "label": "Istio / service mesh",
+      "keywords": [
+        "istio",
+        "envoy",
+        "service mesh",
+        "linkerd"
+      ]
+    },
+    "argocd": {
+      "label": "Argo CD / GitOps",
+      "keywords": [
+        "argo cd",
+        "argocd",
+        "flux",
+        "gitops"
+      ]
+    }
   }
 }
