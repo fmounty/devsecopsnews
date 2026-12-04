@@ -1,4 +1,6 @@
-# DevSecOps Wire
+# Triage
+
+**DevSecOps news, prioritised.** Live at [dsotriage.com](https://dsotriage.com).
 
 Security news for people who ship and run software. It's a static site, rebuilt every hour from public feeds and hosted for free on GitHub Pages.
 
@@ -43,6 +45,19 @@ The build has **zero npm dependencies**. It uses only Node's standard library, s
 Your site will be at `https://<user>.github.io/<repo>/`.
 
 > **Heads-up:** GitHub pauses scheduled workflows in public repos after 60 days with no commits. If the "updated" time on the site goes stale, push any commit or re-enable the workflow in the Actions tab.
+
+## Custom domain (dsotriage.com)
+
+1. Buy the domain from any registrar.
+2. Verify it in GitHub first: **Profile settings → Pages → Add a domain**. This stops anyone else from claiming it for their own Pages site.
+3. In this repo, go to **Settings → Pages → Custom domain**, enter `dsotriage.com` and save.
+4. At your DNS provider, create these records:
+   - `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `AAAA` records for `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+   - a `CNAME` record for `www` → `fmounty.github.io`
+5. Once the certificate is issued, tick **Enforce HTTPS** in Settings → Pages.
+
+The build picks up the new address automatically, because the workflow reads it from `actions/configure-pages`. RSS links, canonical URLs and digest links all switch over on the next run. No CNAME file is needed, because the site is deployed with GitHub Actions.
 
 ## Local development
 

@@ -25,7 +25,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const OFFLINE = process.argv.includes('--offline');
 const NOW = new Date();
-const USER_AGENT = 'DevSecOpsWire/1.0 (+https://github.com; open-source news aggregator)';
+const USER_AGENT = 'DSOTriage/1.0 (+https://dsotriage.com; open-source news aggregator)';
 
 const readJson = async (p) => JSON.parse(await readFile(join(ROOT, p), 'utf8'));
 const site = await readJson('config/site.json');

@@ -1,5 +1,5 @@
 {
-  "name": "devsecops-wire",
+  "name": "dsotriage",
   "version": "1.0.0",
   "private": true,
   "description": "Hourly, static DevSecOps news site built from public feeds and hosted free on GitHub Pages.",

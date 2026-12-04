@@ -1,8 +1,8 @@
 {
-  "title": "DevSecOps Wire",
-  "tagline": "Security news for people who ship and run software.",
-  "description": "An hourly, open-source digest of DevSecOps, cloud and AppSec news, actively exploited vulnerabilities, advisories and security tool releases.",
-  "siteUrl": "https://example.github.io/devsecops-wire",
+  "title": "Triage",
+  "tagline": "DevSecOps news, prioritised.",
+  "description": "Triage sorts the day's DevSecOps, cloud and AppSec news by what matters: actively exploited vulnerabilities, stories everyone is covering, critical package advisories and security tool releases. Rebuilt every hour, open source, no tracking.",
+  "siteUrl": "https://dsotriage.com",
   "retentionDays": 30,
   "maxItems": 2000,
   "summaryLength": 260,

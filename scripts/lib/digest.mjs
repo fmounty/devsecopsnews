@@ -117,7 +117,7 @@ export function weekLabel(d) {
 }
 
 export function digestTitle(d, site) {
-  return `${site.title} weekly: week ${d.week}, ${d.year}${d.complete ? '' : ' (so far)'}`;
+  return `${site.title} weekly · week ${d.week}, ${d.year}${d.complete ? '' : ' (so far)'}`;
 }
 
 function lede(d) {

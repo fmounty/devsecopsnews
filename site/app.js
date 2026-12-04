@@ -1,4 +1,4 @@
-// DevSecOps Wire front end. No framework, no dependencies, no third-party requests.
+// Triage front end. No framework, no dependencies, no third-party requests.
 // All feed text is inserted with textContent (never innerHTML) and links are
 // restricted to http(s), so a hostile feed can't inject markup or script.
 
