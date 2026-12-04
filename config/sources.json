@@ -15,7 +15,7 @@
 
     { "id": "googlesecurity", "name": "Google Security Blog", "url": "https://security.googleblog.com/feeds/posts/default", "category": "vendor", "site": "https://security.googleblog.com" },
     { "id": "githubsecurity", "name": "GitHub Blog – Security", "url": "https://github.blog/security/feed/", "category": "vendor", "site": "https://github.blog/security/" },
-    { "id": "msrc", "name": "Microsoft Security Response Center", "url": "https://msrc.microsoft.com/blog/feed", "category": "vendor", "site": "https://msrc.microsoft.com/blog" },
+    { "id": "microsoftsecurity", "name": "Microsoft Security Blog", "url": "https://www.microsoft.com/en-us/security/blog/feed/", "category": "vendor", "site": "https://www.microsoft.com/en-us/security/blog/" },
     { "id": "snyk", "name": "Snyk Blog", "url": "https://snyk.io/blog/feed/", "category": "vendor", "site": "https://snyk.io/blog" },
     { "id": "docker", "name": "Docker Blog", "url": "https://www.docker.com/blog/feed/", "category": "vendor", "site": "https://www.docker.com/blog" },
     { "id": "cloudflare", "name": "Cloudflare – Security", "url": "https://blog.cloudflare.com/tag/security/rss/", "category": "vendor", "site": "https://blog.cloudflare.com" },

@@ -87,6 +87,13 @@ function shortDate(s) {
 
 const vendorProduct = (v) => (v.product || '').toLowerCase().startsWith((v.vendor || '').toLowerCase()) ? v.product : `${v.vendor} ${v.product}`;
 
+// "OpenSSL releases" + "OpenSSL 3.5.10" -> "OpenSSL 3.5.10"; "Semgrep releases" + "Release v1.188.0" -> "Semgrep v1.188.0"
+function releaseName(it) {
+  const tool = it.sourceName.replace(/ releases$/i, '');
+  const title = it.title.replace(/^release[\s:-]+/i, '').trim();
+  return title.toLowerCase().startsWith(tool.toLowerCase()) ? title : `${tool} ${title}`;
+}
+
 const nvd = (cve) => `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(cve)}`;
 
 // ---------- data ----------
@@ -222,7 +229,7 @@ function renderReleases(root) {
   root.append(h('ol', { class: 'rows' }, items.slice(0, state.limit).map((it) =>
     h('li', { class: `row${isMine(it.stack) ? ' mine' : ''}` },
       h('div', { class: 'row-top' },
-        ext(it.url, { class: 'row-id', text: `${it.sourceName.replace(/ releases$/i, '')} ${it.title}` }),
+        ext(it.url, { class: 'row-id', text: releaseName(it) }),
         h('span', { class: 'row-date', text: shortDate(it.date) })),
       it.summary ? h('p', { text: it.summary }) : null))));
   showMore(items.length > state.limit);
@@ -305,7 +312,7 @@ function renderSidebar() {
   const relEl = document.getElementById('side-rel');
   relEl.replaceChildren(...state.news.filter((i) => i.category === 'releases').slice(0, 6).map((it) =>
     h('li', { class: isMine(it.stack) ? 'mine' : '' },
-      ext(it.url, { text: `${it.sourceName.replace(/ releases$/i, '')} ${it.title}` }),
+      ext(it.url, { text: releaseName(it) }),
       h('div', { class: 'sub' }, h('span', { text: ago(it.date) })))));
 
   if (!kevEl.children.length) kevEl.append(h('li', { class: 'muted', text: 'Unavailable on last build.' }));
