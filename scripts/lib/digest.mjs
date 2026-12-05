@@ -128,7 +128,7 @@ function lede(d) {
   return `${parts.join(', ')}.${hot.length ? ` Most coverage: ${hot.join(', ')}.` : ''}`;
 }
 
-function shell({ site, title, description, canonical, body }) {
+function shell({ site, siteUrl, title, description, canonical, body }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -142,6 +142,15 @@ function shell({ site, title, description, canonical, body }) {
   <meta property="og:type" content="article">
   <meta property="og:url" content="${esc(canonical)}">
   <link rel="canonical" href="${esc(canonical)}">
+  <meta property="og:image" content="${esc(siteUrl)}/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Triage: DevSecOps news, prioritised. Exploited CVEs, top stories, critical advisories and tool releases.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${esc(siteUrl)}/og-image.png">
+  <meta property="og:site_name" content="${esc(site.title)}">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="manifest" href="../manifest.webmanifest">
@@ -241,7 +250,7 @@ export function renderDigestHtml(d, { site, siteUrl, prevKey, nextKey }) {
       <span>${prevKey ? `<a href="${esc(prevKey)}.html">← Week before</a>` : ''}</span>
       <span>${nextKey ? `<a href="${esc(nextKey)}.html">Week after →</a>` : ''}</span>
     </nav>`;
-  return shell({ site, title, description: lede(d), canonical: `${siteUrl}/digest/${d.key}.html`, body });
+  return shell({ site, siteUrl, title, description: lede(d), canonical: `${siteUrl}/digest/${d.key}.html`, body });
 }
 
 export function renderDigestIndex(archive, { site, siteUrl }) {
@@ -253,7 +262,7 @@ export function renderDigestIndex(archive, { site, siteUrl }) {
     <ul class="weeks">${weeks.map((d) => `
       <li><a href="${esc(d.key)}.html"><span><strong>Week ${d.week}, ${d.year}</strong>${d.complete ? '' : ' (so far)'} · ${esc(weekLabel(d))}</span><small>${d.stats.stories} stories · ${d.stats.exploited} exploited</small></a></li>`).join('') || '<li><a href="../">No digests yet</a></li>'}
     </ul>`;
-  return shell({ site, title: `${site.title}: weekly digest`, description: 'Weekly DevSecOps digest', canonical: `${siteUrl}/digest/`, body });
+  return shell({ site, siteUrl, title: `${site.title}: weekly digest`, description: 'Weekly DevSecOps digest', canonical: `${siteUrl}/digest/`, body });
 }
 
 const mdText = (t = '') => t.replace(/([\[\]])/g, '\\$1');
