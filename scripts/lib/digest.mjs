@@ -133,7 +133,7 @@ function shell({ site, title, description, canonical, body }) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
@@ -143,6 +143,13 @@ function shell({ site, title, description, canonical, body }) {
   <meta property="og:url" content="${esc(canonical)}">
   <link rel="canonical" href="${esc(canonical)}">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Triage">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b0f14">
   <link rel="alternate" type="application/rss+xml" title="${esc(site.title)} weekly" href="../feeds/weekly.xml">
   <link rel="stylesheet" href="../style.css">
   <script src="../theme.js"></script>

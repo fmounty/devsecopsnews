@@ -68,7 +68,7 @@ kbd {
   font: 11px var(--mono); color: var(--text-3);
   border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px;
 }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -84,6 +84,7 @@ kbd {
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top); /* clear the iPhone status bar / notch when launched from the home screen */
 }
 .masthead-row { display: flex; align-items: center; gap: 20px; padding-top: 14px; padding-bottom: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
@@ -234,7 +235,7 @@ kbd {
 .panel-about h2 { margin-bottom: 2px; }
 .feeds-line a { color: var(--accent); }
 
-.footer { border-top: 1px solid var(--line); padding-top: 18px; padding-bottom: 40px; font-size: 12.5px; color: var(--text-3); }
+.footer { border-top: 1px solid var(--line); padding-top: 18px; padding-bottom: calc(40px + env(safe-area-inset-bottom)); font-size: 12.5px; color: var(--text-3); }
 .footer a { color: var(--text-2); }
 
 /* ---------- dialog ---------- */
@@ -337,4 +338,13 @@ dialog::backdrop { background: rgba(0, 0, 0, .55); backdrop-filter: blur(2px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .story, .row, .chip, .btn { transition: background-color .12s, border-color .12s, color .12s; }
+}
+
+/* Home-screen app on iPhone: the status bar text is always white with the
+   black-translucent style, so keep a dark strip behind it in light theme too. */
+@media (display-mode: standalone) {
+  .masthead::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0;
+    height: env(safe-area-inset-top); background: #0b0f14;
+  }
 }

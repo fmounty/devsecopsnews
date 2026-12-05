@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121a24"/>
+      <stop offset="1" stop-color="#0b0f14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.47" r="0.42">
+      <stop offset="0" stop-color="#3ddc97" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#3ddc97" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <!-- shield: ~56% of canvas, centred, inside the maskable safe zone -->
+  <g transform="translate(256 248) scale(10.2) translate(-16 -16)" fill="none" stroke="#3ddc97" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M16 2.6 4.6 7.4v7.4c0 7.3 4.9 12.9 11.4 14.6 6.5-1.7 11.4-7.3 11.4-14.6V7.4L16 2.6Z" stroke-width="2.1"/>
+    <path d="M9 16.8h3.9l2-4.9 3 8.9 1.9-4h3.2" stroke-width="2.3"/>
+  </g>
+</svg>
