@@ -193,10 +193,21 @@ async function loadAdvisories() {
   }
 }
 
+// Previously published data: read from PREVIOUS_DIR (the last deployment's artifact,
+// restored by the workflow) when available, otherwise fetch it from the live site.
+async function loadPrevious(rel) {
+  const dir = process.env.PREVIOUS_DIR;
+  if (dir && existsSync(join(dir, rel))) {
+    console.log(`  previous ${rel}: restored from last deployment`);
+    return readFile(join(dir, rel), 'utf8');
+  }
+  return fetchText(`${SITE_URL}/${rel}`, { timeout: 15000 });
+}
+
 async function loadHistory() {
   if (OFFLINE || process.env.NO_HISTORY) return [];
   try {
-    const body = await fetchText(`${SITE_URL}/data/news.json`, { timeout: 15000 });
+    const body = await loadPrevious('data/news.json');
     const data = JSON.parse(body);
     return Array.isArray(data.items) ? data.items : [];
   } catch (err) {
@@ -208,7 +219,7 @@ async function loadHistory() {
 async function loadDigestArchive() {
   if (OFFLINE || process.env.NO_HISTORY) return { weeks: {} };
   try {
-    return JSON.parse(await fetchText(`${SITE_URL}/data/digests.json`, { timeout: 15000 }));
+    return JSON.parse(await loadPrevious('data/digests.json'));
   } catch (err) {
     console.log(`  digest archive: none merged (${err.message})`);
     return { weeks: {} };

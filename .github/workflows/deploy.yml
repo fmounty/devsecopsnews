@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read      # download the previous deployment's data
   pages: write
   id-token: write
 
@@ -34,10 +35,25 @@ jobs:
       - name: Test
         run: npm test
 
+      # Restore last deployment's data (story history + digest archive) from the
+      # previous Pages artifact, so it never depends on the live domain resolving.
+      - name: Restore previous site data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .previous
+          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy.yml --branch main --status success --limit 1 --json databaseId -q '.[0].databaseId' || true)
+          if [ -n "$run_id" ] && gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name github-pages --dir .previous; then
+            tar -xf .previous/artifact.tar -C .previous && echo "Restored data from run $run_id"
+          else
+            echo "No previous artifact; the build will try the live site instead"
+          fi
+
       - name: Build site
         run: node scripts/build.mjs
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          PREVIOUS_DIR: .previous
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload artifact
